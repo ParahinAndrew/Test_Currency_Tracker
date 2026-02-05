@@ -1,6 +1,5 @@
 package test.currency.tracker.features.currencies.presentation
 
-import android.R.id.message
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.orbitmvi.orbit.ContainerHost
@@ -31,6 +30,7 @@ class CurrenciesScreenViewModel @Inject constructor(
 
             is CurrenciesScreenAction.SelectCurrency -> {
                 currenciesUseCases.setBaseCurrency(action.currency)
+                loadCurrenciesRates()
             }
 
             CurrenciesScreenAction.ToggleDropdown -> {
